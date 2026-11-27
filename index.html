@@ -133,12 +133,11 @@
     .hero-caption span { color: var(--muted); font-size: .86rem; }
 
     .category-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .category-card { min-height: 224px; padding: 24px 22px 21px; border: 1px solid var(--line); background: var(--white); transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+    .category-card { min-height: 224px; padding: 24px 22px 21px; border: 1px solid var(--line); background: var(--white); text-align: justify; transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
     .category-card:hover, .category-card:focus-within, .category-card:active { transform: translateY(-4px); border-color: var(--accent); background: var(--brand-pale); box-shadow: var(--shadow); }
     .category-card.is-selected { border: 2px solid var(--brand); background: var(--brand-pale); box-shadow: var(--shadow); }
     .category-card img { width: 74px; height: 74px; margin-bottom: 22px; object-fit: contain; }
     .category-card h3 { margin-bottom: 8px; font-size: 1.13rem; }
-    .category-card p { margin-bottom: 15px; color: var(--muted); font-size: .9rem; }
     .category-card .text-link { font-size: .88rem; }
 
     .about-grid { display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: clamp(36px, 6vw, 78px); }
@@ -161,10 +160,9 @@
     .product-image { display: grid; height: 230px; place-items: center; overflow: hidden; background: var(--surface); }
     .product-image img { width: 100%; height: 100%; padding: 20px; object-fit: contain; transition: transform .25s ease; }
     .product-card:hover .product-image img { transform: scale(1.035); }
-    .product-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 21px; }
+    .product-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 21px; text-align: justify; }
     .product-label { margin-bottom: 9px; color: var(--brand-dark); font-size: .75rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
     .product-copy h3 { min-height: 48px; margin-bottom: 10px; font-size: 1.16rem; }
-    .product-copy p { flex: 1; margin-bottom: 18px; color: var(--muted); font-size: .92rem; }
     .product-copy .text-link { margin-top: auto; font-size: .91rem; }
     .product-note { margin: 24px auto 0; color: var(--muted); font-size: .9rem; }
     .products-footer { display: flex; justify-content: center; margin-top: 32px; }
@@ -175,18 +173,18 @@
     .product-detail-visual { display: grid; min-height: 390px; place-items: center; background: var(--surface); }
     .product-detail-visual img { width: 100%; height: 390px; padding: 28px; object-fit: contain; }
     .product-visual-note { margin: 12px 0 0; color: var(--muted); font-size: .82rem; }
-    .product-detail-copy > p:not(.eyebrow) { color: var(--muted); }
+    .product-detail-copy { text-align: justify; }
     .product-detail-copy h1 { font-size: clamp(2.15rem, 4vw, 3.5rem); }
     .product-detail-copy h2 { margin: 27px 0 12px; font-size: 1.38rem; letter-spacing: 0; }
     .product-detail-copy ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
-    .product-detail-copy li { display: flex; align-items: flex-start; gap: 10px; }
+    .product-detail-copy li { display: flex; align-items: flex-start; gap: 10px; text-align: justify; }
     .product-detail-copy li::before { flex: 0 0 8px; width: 8px; height: 8px; margin-top: .63em; background: var(--brand); content: ""; }
-    .product-detail-specifications { margin-top: 34px; }
+    .product-detail-specifications { margin-top: 34px; text-align: justify; }
     .product-detail-specifications h2 { margin-bottom: 14px; font-size: 1.5rem; }
     .product-detail-standards-heading { font-weight: 800; }
     .product-detail-table-wrap { overflow-x: auto; border: 1px solid var(--line); background: var(--white); }
     .product-detail-table { width: 100%; border-collapse: collapse; text-align: left; }
-    .product-detail-table th, .product-detail-table td { padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    .product-detail-table th, .product-detail-table td { padding: 14px 18px; border-bottom: 1px solid var(--line); text-align: justify; vertical-align: top; }
     .product-detail-table thead th { background: var(--brand-pale); color: var(--ink); font-weight: 800; }
     .product-detail-table tbody th { width: 30%; font-weight: 700; }
     .product-detail-table tbody tr:last-child th, .product-detail-table tbody tr:last-child td { border-bottom: 0; }
@@ -481,7 +479,6 @@
           <article class="category-card reveal" id="category-xenon-arc" tabindex="0">
             <img src="assets/quickpower-xenon-arc-test-chamber-clean.png" alt="Quick Power Xenon Arc Test Chamber" loading="lazy">
             <h3>Xenon Lamp Aging Tester</h3>
-            <p></p>
             <a class="text-link" href="?product=xenon-arc">View product <span class="arrow" aria-hidden="true">→</span></a>
           </article>
         </div>
@@ -520,8 +517,6 @@ With a strong emphasis on innovation, precision, and customer satisfaction, we s
             <div class="product-image"><img src="assets/quickpower-salt-spray-test-chamber.png" alt="Quick Power Salt Spray Test Chamber" loading="lazy"></div>
             <div class="product-copy">
               <span class="product-label">Salt Spray Test Chamber</span>
-             
-              <p>Evaluates corrosion resistance of metals, coatings and surface treatments in a controlled salt-fog environment.</p>
               <a class="text-link" href="?product=salt-spray">View details <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -529,7 +524,6 @@ With a strong emphasis on innovation, precision, and customer satisfaction, we s
             <div class="product-image"><img src="assets/ozone-test-chamber-clean.png" alt="Ozone Test Chamber product photo" loading="lazy"></div>
             <div class="product-copy">
               <span class="product-label">Ozone Aging Test Chamber</span>
-              <p>Evaluates how rubber, plastics and coatings respond to ozone exposure under controlled test conditions.</p>
               <a class="text-link" href="?product=ozone">View details <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -537,8 +531,6 @@ With a strong emphasis on innovation, precision, and customer satisfaction, we s
             <div class="product-image"><img src="assets/quickpower-xenon-arc-test-chamber-clean.png" alt="Quick Power Xenon Arc Test Chamber" loading="lazy"></div>
             <div class="product-copy">
               <span class="product-label">Xenon Lamp Aging Tester</span>
-              
-              <p>Simulates sunlight, temperature and moisture to evaluate material weathering in a laboratory.</p>
               <a class="text-link" href="?product=xenon-arc">View details <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </article>
@@ -851,8 +843,6 @@ With a strong emphasis on innovation, precision, and customer satisfaction, we s
       "salt-spray": {
         name: "Salt Spray Test Chamber",
         image: "assets/quickpower-salt-spray-test-chamber.png",
-        description: "Quick Power Salt Spray Test Chambers evaluate the corrosion resistance and durability of painted, coated, and electroplated materials in accordance with ASTM B117.",
-        introduction: "These chambers provide controlled salt fog generation, precise temperature regulation, and consistent testing conditions for reliable and repeatable results.<br><br>They are suitable for testing powder coating, zinc plating, nickel plating, chrome plating, CED coating, phosphate coating, alloy plating, chromium, copper, and tin coatings. The range includes Standard Salt Spray, CASS Cum Salt Spray, and Cyclic Salt Spray Test Chambers in 300 L, 500 L, and 1000 L capacities.<br><br>Designed for demanding industrial and laboratory applications, the chambers feature HMI-based touchscreen controls, PLC automation, pneumatic canopy operation, precision temperature control, and pneumatic spray systems.",
         applicableStandards: ["ASTM B117"],
         specificationHeading: "Technical Specifications",
         features: [
@@ -884,8 +874,6 @@ With a strong emphasis on innovation, precision, and customer satisfaction, we s
       ozone: {
         name: "Ozone Aging Test Chamber",
         image: "assets/ozone-test-chamber-clean.png",
-        description: "QUICK POWER’s Ozone Aging Test Chamber is used to perform antioxidant tests on rubber and rubber products to meet the relevant standards.",
-        introduction: "Ozone exposure testing helps assess aging effects such as cracking and loss of elasticity in rubber and rubber products.",
         applicableStandards: [
           "JIS K 6259",
           "ASTM D1149",
@@ -926,8 +914,6 @@ With a strong emphasis on innovation, precision, and customer satisfaction, we s
         category: "Xenon Arc Testing",
         name: "Xenon Lamp Aging Tester Chamber",
         image: "assets/quickpower-xenon-arc-test-chamber-clean.png",
-        description: "A xenon arc weathering chamber that reproduces the full spectrum of sunlight for accelerated material-aging evaluation.",
-        introduction: "The Xenon Lamp Aging Tester Chamber, also known as a Xenon Test Chamber or Xenon Arc Weathering Test Chamber, uses the core principle of “Natural Aging + Accelerated Aging.” It is equipped with a xenon arc lamp that reproduces the full spectrum of sunlight. Combined with a filter system, the spectrum is over 90% similar to natural light and accurately reproduces the damaging effects of sunlight on materials.",
         features: [
           "Uses a xenon arc lamp and filter system to reproduce the full spectrum of sunlight",
           "Applies natural-aging and accelerated-aging principles to material weathering evaluation"
@@ -955,8 +941,6 @@ With a strong emphasis on innovation, precision, and customer satisfaction, we s
         category: "Surface Preparation",
         name: "Sand Blasting Machine",
         image: "assets/SandBlastingMachine.png",
-        description: "The Sand Blasting Machine is designed for efficient surface cleaning, rust removal, paint removal and finishing of metal components.",
-        introduction: "It features a heavy-duty MS construction, adjustable abrasive blasting pressure of 4–8 bar, industrial-grade blasting nozzles, an abrasive recovery system and an integrated dust collection unit. It is available in manual, semi-automatic and fully automatic operating configurations.",
         specificationHeading: "Technical Specifications",
         features: [
           "Suitable for cleaning and preparing metal and industrial surfaces",
@@ -1003,8 +987,6 @@ With a strong emphasis on innovation, precision, and customer satisfaction, we s
           <div class="product-detail-copy">
             ${product.category ? `<p class="eyebrow">${product.category}</p>` : ""}
             <h1>${product.name}</h1>
-            <p><strong>${product.description}</strong></p>
-            <p>${product.introduction}</p>
             ${product.applicableStandards ? `
             <h2 class="product-detail-standards-heading">Applicable Standards</h2>
             <ul>${product.applicableStandards.map((standard) => `<li>${standard}</li>`).join("")}</ul>` : ""}
@@ -1034,7 +1016,6 @@ With a strong emphasis on innovation, precision, and customer satisfaction, we s
         <div class="products-footer"><a class="button" href="index.html#contact">Enquire about this product <span aria-hidden="true">›</span></a></div>
         <p class="product-visual-note">Image is for product identification; model-specific appearance may vary.</p>`;
       document.title = `${product.name} | Quick Power`;
-      document.querySelector('meta[name="description"]').content = product.description;
     }
 
     document.querySelector("#enquiry-form").addEventListener("submit", (event) => {
