@@ -127,7 +127,6 @@
     .hero-image { position: relative; z-index: 1; width: 94%; height: 100%; object-fit: contain; }
     .shape { position: absolute; z-index: 2; width: 22px; height: 22px; }
     .shape--primary { top: 48px; right: 12%; background: var(--brand); }
-    .shape--accent { bottom: 60px; left: 3%; background: var(--accent); }
     .hero-caption { position: absolute; right: 0; bottom: 20px; z-index: 3; max-width: 225px; padding: 17px 19px; border-left: 3px solid var(--brand); background: var(--white); box-shadow: var(--shadow); }
     .hero-caption strong { display: block; font-size: 1.08rem; }
     .hero-caption span { color: var(--muted); font-size: .86rem; }
@@ -155,7 +154,19 @@
     .certification strong { display: block; font-size: .92rem; }
     .certification span { display: block; color: var(--muted); font-size: .8rem; }
 
-    .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .product-grid {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: calc((100% - 36px) / 3);
+      gap: 18px;
+      overflow-x: auto;
+      padding: 4px 2px 16px;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .product-grid::-webkit-scrollbar { display: none; }
+    .product-card { scroll-snap-align: start; }
     .product-card { display: flex; min-width: 0; flex-direction: column; border: 1px solid var(--line); background: var(--white); transition: box-shadow .2s ease, transform .2s ease; }
     .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
     .product-image { display: grid; height: 230px; place-items: center; overflow: hidden; background: var(--surface); }
@@ -299,7 +310,8 @@
       .primary-nav { gap: 15px; }
       .nav-link, .nav-dropdown summary { font-size: .9rem; }
       .header-cta { padding-inline: 14px; }
-      .product-grid, .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .product-grid { grid-auto-columns: calc((100% - 18px) / 2); }
       .product-image { height: 260px; }
       .client-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .hero-grid { gap: 20px; }
@@ -363,7 +375,8 @@
       .hero-caption { right: 0; bottom: 0; max-width: 190px; padding: 12px 14px; }
       .hero-caption strong { font-size: .95rem; }
       .hero-caption span { font-size: .78rem; }
-      .category-grid, .product-grid, .why-grid, .blog-grid { grid-template-columns: 1fr; }
+      .category-grid, .why-grid, .blog-grid { grid-template-columns: 1fr; }
+      .product-grid { grid-auto-columns: 88%; }
       .category-card { min-height: initial; }
       .category-card img { margin-bottom: 14px; }
       .product-image { height: 255px; }
@@ -447,14 +460,12 @@
             <a class="button button--outline" href="#contact">Talk to our team</a>
           </div>
           <div class="hero-note">
-            <span class="hero-note-mark" aria-hidden="true">QP</span>
-            <span><strong>Quick Power</strong><br>Three focused testing categories</span>
+            
           </div>
         </div>
         <div class="hero-visual reveal">
           <div class="hero-image-wrap">
             <span class="shape shape--primary" aria-hidden="true"></span>
-            <span class="shape shape--accent" aria-hidden="true"></span>
             <img class="hero-image" src="assets/quickpower-salt-spray-test-chamber.png" alt="Quick Power Salt Spray Test Chamber" fetchpriority="high">
           </div>
          
@@ -540,9 +551,17 @@ With a strong emphasis on innovation, precision, and customer satisfaction, we s
               <a class="text-link" href="?product=xenon-arc">View details <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </article>
+          <article class="product-card reveal">
+            <div class="product-image"><img src="assets/SandBlastingMachine.png" alt="Quick Power Sand Blasting Machine" loading="lazy"></div>
+            <div class="product-copy">
+              <span class="product-label">Sand Blasting Machine</span>
+              <p>Removes rust, paint and surface contaminants while preparing metal components for coating or finishing.</p>
+              <a class="text-link" href="?product=sand-blasting">View details <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
         </div>
-        <p class="product-note">Images are for product identification and may be illustrative or supplied product photographs. For model-specific specifications and configurations, please request the latest product datasheet.</p>
-        <div class="products-footer"><a class="button button--outline" href="#product-categories">Browse the three categories <span aria-hidden="true">›</span></a></div>
+      
+        <div class="products-footer"><a class="button button--outline" href="#product-categories">Browse the Four categories <span aria-hidden="true">›</span></a></div>
       </div>
     </section>
 
