@@ -123,11 +123,10 @@
     .hero-note-mark { display: grid; width: 34px; height: 34px; place-items: center; background: var(--brand-pale); color: var(--brand-dark); font-size: .8rem; font-weight: 800; }
     .hero-visual { position: relative; min-height: 438px; display: grid; place-items: center; }
     .hero-image-wrap { position: relative; display: grid; width: min(100%, 550px); height: 440px; place-items: center; }
-    .hero-image-wrap::before { position: absolute; inset: 34px 20px 10px 34px; background: var(--brand-pale); content: ""; }
+    .hero-image-wrap::before { content: none; }
     .hero-image { position: relative; z-index: 1; width: 94%; height: 100%; object-fit: contain; }
     .shape { position: absolute; z-index: 2; width: 22px; height: 22px; }
     .shape--primary { top: 48px; right: 12%; background: var(--brand); }
-    .shape--accent { bottom: 60px; left: 3%; background: var(--accent); }
     .hero-caption { position: absolute; right: 0; bottom: 20px; z-index: 3; max-width: 225px; padding: 17px 19px; border-left: 3px solid var(--brand); background: var(--white); box-shadow: var(--shadow); }
     .hero-caption strong { display: block; font-size: 1.08rem; }
     .hero-caption span { color: var(--muted); font-size: .86rem; }
@@ -155,10 +154,22 @@
     .certification strong { display: block; font-size: .92rem; }
     .certification span { display: block; color: var(--muted); font-size: .8rem; }
 
-    .product-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .product-grid {
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: calc((100% - 36px) / 3);
+      gap: 18px;
+      overflow-x: auto;
+      padding: 4px 2px 16px;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+    .product-grid::-webkit-scrollbar { display: none; }
+    .product-card { scroll-snap-align: start; }
     .product-card { display: flex; min-width: 0; flex-direction: column; border: 1px solid var(--line); background: var(--white); transition: box-shadow .2s ease, transform .2s ease; }
     .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
-    .product-image { display: grid; height: 230px; place-items: center; overflow: hidden; background: var(--surface); }
+    .product-image { display: grid; height: 230px; place-items: center; overflow: hidden; background: var(--white); }
     .product-image img { width: 100%; height: 100%; padding: 20px; object-fit: contain; transition: transform .25s ease; }
     .product-card:hover .product-image img { transform: scale(1.035); }
     .product-copy { display: flex; flex: 1; flex-direction: column; align-items: flex-start; padding: 21px; }
@@ -172,15 +183,14 @@
     .product-detail-breadcrumb { margin-bottom: 28px; color: var(--muted); font-size: .9rem; }
     .product-detail-breadcrumb a { color: var(--brand-dark); font-weight: 700; }
     .product-detail-grid { display: grid; align-items: start; grid-template-columns: 1fr 1fr; gap: clamp(32px, 5vw, 64px); }
-    .product-detail-visual { display: grid; min-height: 390px; place-items: center; background: var(--surface); }
+    .product-detail-visual { display: grid; min-height: 390px; place-items: center; background: var(--white); }
     .product-detail-visual img { width: 100%; height: 390px; padding: 28px; object-fit: contain; }
     .product-visual-note { margin: 12px 0 0; color: var(--muted); font-size: .82rem; }
     .product-detail-copy > p:not(.eyebrow) { color: var(--muted); }
     .product-detail-copy h1 { font-size: clamp(2.15rem, 4vw, 3.5rem); }
     .product-detail-copy h2 { margin: 27px 0 12px; font-size: 1.38rem; letter-spacing: 0; }
     .product-detail-copy ul { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
-    .product-detail-copy li { display: flex; align-items: flex-start; gap: 10px; }
-    .product-detail-copy li::before { flex: 0 0 8px; width: 8px; height: 8px; margin-top: .63em; background: var(--brand); content: ""; }
+    .product-detail-copy li { display: block; }
     .product-detail-specifications { margin-top: 34px; }
     .product-detail-specifications h2 { margin-bottom: 14px; font-size: 1.5rem; }
     .product-detail-standards-heading { font-weight: 800; }
@@ -299,7 +309,8 @@
       .primary-nav { gap: 15px; }
       .nav-link, .nav-dropdown summary { font-size: .9rem; }
       .header-cta { padding-inline: 14px; }
-      .product-grid, .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .product-grid { grid-auto-columns: calc((100% - 18px) / 2); }
       .product-image { height: 260px; }
       .client-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .hero-grid { gap: 20px; }
@@ -363,7 +374,8 @@
       .hero-caption { right: 0; bottom: 0; max-width: 190px; padding: 12px 14px; }
       .hero-caption strong { font-size: .95rem; }
       .hero-caption span { font-size: .78rem; }
-      .category-grid, .product-grid, .why-grid, .blog-grid { grid-template-columns: 1fr; }
+      .category-grid, .why-grid, .blog-grid { grid-template-columns: 1fr; }
+      .product-grid { grid-auto-columns: 88%; }
       .category-card { min-height: initial; }
       .category-card img { margin-bottom: 14px; }
       .product-image { height: 255px; }
@@ -428,7 +440,7 @@
         <details class="nav-dropdown">
           <summary>Download</summary>
           <div class="dropdown-menu">
-            <a href="assets/Quick_Power_Catalogue.pdf" download="Quick_Power_Catalogue.pdf">Catalogue</a>
+            <a href="quickpowerBrochure.pdf" download="quickpowerBrochure.pdf">Catalogue</a>
           </div>
         </details>
         <a class="button header-cta" href="index.html#contact">Contact <span aria-hidden="true">›</span></a>
@@ -447,14 +459,12 @@
             <a class="button button--outline" href="#contact">Talk to our team</a>
           </div>
           <div class="hero-note">
-            <span class="hero-note-mark" aria-hidden="true">QP</span>
-            <span><strong>Quick Power</strong><br>Three focused testing categories</span>
+            
           </div>
         </div>
         <div class="hero-visual reveal">
           <div class="hero-image-wrap">
             <span class="shape shape--primary" aria-hidden="true"></span>
-            <span class="shape shape--accent" aria-hidden="true"></span>
             <img class="hero-image" src="assets/quickpower-salt-spray-test-chamber.png" alt="Quick Power Salt Spray Test Chamber" fetchpriority="high">
           </div>
          
@@ -496,8 +506,9 @@
         <div class="about-copy reveal">
           <p class="eyebrow">About Quick Power</p>
           <h2>Practical testing equipment for better decisions</h2>
-          <p><justify> QUICK POWER is focused on providing reliable industrial testing equipment and advanced laboratory solutions. Our product portfolio includes specialized testing chambers and precision-engineered equipment designed to support quality testing, performance evaluation, and material testing requirements across various industries.
-With a strong emphasis on innovation, precision, and customer satisfaction, we serve customers across India and international markets. Our commitment is to deliver dependable testing solutions that support industrial quality assurance, research, and product development.</justify><p>
+          <p>QUICK POWER is focused on providing reliable industrial testing equipment and advanced laboratory solutions. Our product portfolio includes specialized testing chambers and precision-engineered equipment designed to support quality testing, performance evaluation, and material testing requirements across various industries.
+With a strong emphasis on innovation, precision, and customer satisfaction, we serve customers across India and international markets. Our commitment is to deliver dependable testing solutions that support industrial quality assurance, research, and product development.</p>
+          <ul class="about-points">
             <li><span class="check" aria-hidden="true">✓</span><span>Three focused testing categories</span></li>
             <li><span class="check" aria-hidden="true">✓</span><span>Salt Spray Test Chamber</span></li>
             <li><span class="check" aria-hidden="true">✓</span><span>Ozone Aging Test Chamber</span></li>
@@ -525,7 +536,7 @@ With a strong emphasis on innovation, precision, and customer satisfaction, we s
             </div>
           </article>
           <article class="product-card reveal">
-            <div class="product-image"><img src="assets/ozone-test-chamber-clean.png" alt="Ozone Test Chamber product photo" loading="lazy"></div>
+            <div class="product-image"><img src="assets/ozone_final.png" alt="Ozone Test Chamber product photo" loading="lazy"></div>
             <div class="product-copy">
               <span class="product-label">Ozone Aging Test Chamber</span>
               <p>Evaluates how rubber, plastics and coatings respond to ozone exposure under controlled test conditions.</p>
@@ -533,16 +544,23 @@ With a strong emphasis on innovation, precision, and customer satisfaction, we s
             </div>
           </article>
           <article class="product-card reveal">
-            <div class="product-image"><img src="assets/quickpower-xenon-arc-test-chamber-clean.png" alt="Quick Power Xenon Arc Test Chamber" loading="lazy"></div>
+            <div class="product-image"><img src="assets/Xenon Lamp Aging Tester Chamber_final.jpeg" alt="Quick Power Xenon Arc Test Chamber" loading="lazy"></div>
             <div class="product-copy">
               <span class="product-label">Xenon Lamp Aging Tester</span>
               <p>Simulates sunlight, temperature and moisture to evaluate material weathering in a laboratory.</p>
               <a class="text-link" href="?product=xenon-arc">View details <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </article>
+          <article class="product-card reveal">
+            <div class="product-image"><img src="assets/SandBlastingMachine.png" alt="Quick Power Sand Blasting Machine" loading="lazy"></div>
+            <div class="product-copy">
+              <span class="product-label">Sand Blasting Machine</span>
+              <p>Removes rust, paint and surface contaminants while preparing metal components for coating or finishing.</p>
+              <a class="text-link" href="?product=sand-blasting">View details <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
         </div>
-        <p class="product-note">Images are for product identification and may be illustrative or supplied product photographs. For model-specific specifications and configurations, please request the latest product datasheet.</p>
-        <div class="products-footer"><a class="button button--outline" href="#product-categories">Browse the three categories <span aria-hidden="true">›</span></a></div>
+      
       </div>
     </section>
 
@@ -566,75 +584,6 @@ With a strong emphasis on innovation, precision, and customer satisfaction, we s
           <article class="why-card reveal"><span class="why-number">01 / RANGE</span><h3>Three testing categories</h3><p>Environmental, plastic and rubber, and xenon arc testing equipment.</p></article>
           <article class="why-card reveal"><span class="why-number">02 / INFORMATION</span><h3>Product details at a glance</h3><p>Review published product features, applications and test standards where available.</p></article>
           <article class="why-card reveal"><span class="why-number">03 / ENQUIRIES</span><h3>Contact Quick Power</h3><p>Get in touch for current product information and model-specific details.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="insights">
-      <div class="container">
-        <div class="section-heading reveal">
-          <p class="eyebrow">Technical reading</p>
-          <h2>Testing methods and material insights</h2>
-          <p>Read more about testing methods, materials and laboratory equipment.</p>
-        </div>
-        <div class="blog-grid">
-          <article class="blog-card blog-card--tensile reveal">
-            <img src="assets/quickpower-tensile-testing-machine.png" alt="Quick Power tensile testing machine holding a material sample between its grips" loading="lazy">
-            <div class="blog-copy">
-              <h3>How Does a Tensile Testing Machine Determine Breaking Point?</h3>
-              <p>An overview of how tensile testing helps identify material strength and failure behaviour.</p>
-              <details class="blog-readmore">
-                <summary>View it <span class="arrow" aria-hidden="true">→</span></summary>
-                <ul>
-                  <li>A prepared specimen is secured between the machine’s grips.</li>
-                  <li>The machine pulls the specimen at a controlled rate.</li>
-                  <li>A load cell measures the force applied during the test.</li>
-                  <li>The system records how far the specimen extends, producing a load–extension curve.</li>
-                  <li>Fracture is identified when the specimen breaks, typically with a sudden drop in measured load.</li>
-                  <li>The highest load before fracture is the maximum tensile load; tensile strength is calculated using the specimen’s original cross-sectional area.</li>
-                </ul>
-                <p>Results depend on the specimen, test method and machine setup; no product rating is implied.</p>
-              </details>
-            </div>
-          </article>
-          <article class="blog-card blog-card--salt-spray reveal">
-            <img src="assets/quickpower-salt-spray-procedure.jpeg" alt="Quick Power salt spray test chamber used for corrosion testing" loading="lazy">
-            <div class="blog-copy">
-              <h3>Salt Spray Test Procedure According to ASTM B117 Standards</h3>
-              <p>Explore the purpose and procedure of salt spray testing for corrosion evaluation.</p>
-              <details class="blog-readmore">
-                <summary>View it <span class="arrow" aria-hidden="true">→</span></summary>
-                <ul>
-                  <li>Prepare a salt solution and atomize it to create a fine fog inside the chamber.</li>
-                  <li>Place prepared specimens in the chamber so they are exposed to the fog without touching one another.</li>
-                  <li>Maintain the chamber conditions and salt-fog collection as specified by the applicable test procedure.</li>
-                  <li>Expose specimens for the duration selected by the test plan; ASTM B117 does not set a universal exposure time or pass/fail rating.</li>
-                  <li>After exposure, handle and assess the specimens using the agreed inspection procedure.</li>
-                  <li>Record observations such as corrosion or coating changes and compare them against the project’s acceptance criteria.</li>
-                </ul>
-                <p>Follow the current ASTM B117 edition and the applicable product instructions for the exact method and setup.</p>
-              </details>
-            </div>
-          </article>
-          <article class="blog-card blog-card--cyclic-corrosion reveal">
-            <img src="assets/quickpower-cyclic-corrosion.jpeg" alt="Quick Power cyclic corrosion test chamber with spray nozzles, viewing window and cycle controls" loading="lazy">
-            <div class="blog-copy">
-              <h3>How Cyclic Corrosion Chambers Simulate Real Conditions</h3>
-              <p>Learn how changing exposure cycles are used to simulate varied environments.</p>
-              <details class="blog-readmore">
-                <summary>View it <span class="arrow" aria-hidden="true">→</span></summary>
-                <ul>
-                  <li>Cycle through selected exposure stages, such as salt spray, humidity and drying, according to the test method.</li>
-                  <li>Apply each stage for its specified duration to reproduce changing environmental conditions.</li>
-                  <li>Repeat the sequence to observe how repeated wetting and drying affect materials and protective coatings.</li>
-                  <li>Use the chamber’s controlled cycle sequence to make tests more consistent and repeatable.</li>
-                  <li>Inspect specimens at defined intervals or after the test to document corrosion and coating changes.</li>
-                  <li>Compare results using the applicable test method and project acceptance criteria.</li>
-                </ul>
-                <p>Available stages, settings and cycle programs depend on the chamber model and selected test method.</p>
-              </details>
-            </div>
-          </article>
         </div>
       </div>
     </section>
@@ -673,7 +622,7 @@ With a strong emphasis on innovation, precision, and customer satisfaction, we s
           <h2>Quick Power Product Catalogue</h2>
           <p>Open the catalogue to browse the three featured testing products and their available details.</p>
         </div>
-        <div class="products-footer"><a class="button" href="assets/Quick_Power_Catalogue.pdf" download="Quick_Power_Catalogue.pdf">Download Product Catalogue <span aria-hidden="true">↓</span></a></div>
+        <div class="products-footer"><a class="button" href="quickpowerBrochure.pdf" download="quickpowerBrochure.pdf">Download Product Catalogue <span aria-hidden="true">↓</span></a></div>
       </div>
     </section>
 
@@ -707,6 +656,7 @@ With a strong emphasis on innovation, precision, and customer satisfaction, we s
               <div class="contact-item">
                 <span class="contact-icon" aria-hidden="true">@</span>
                 <div><strong>Email</strong><a href="mailto:info@quickpowers.co.in">info@quickpowers.co.in</a></div>
+                 <div><strong>Email</strong><a href="mailto:quickpower14@gmail.com">quickpower14@gmail.com</a></div>
               </div>
             </div>
             <iframe class="map-frame" title="Map showing Quick Power in Chennai" src="https://maps.google.com/maps?q=No%2013%20A%2C%2021st%20Street%2C%20Ashtalakshmi%20Nagar%2C%20Alappakkam%2C%20Chennai%2C%20Tamil%20Nadu%20-%20600%20116&t=m&z=14&output=embed&iwloc=near" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
@@ -756,7 +706,7 @@ With a strong emphasis on innovation, precision, and customer satisfaction, we s
           <a href="index.html#about">About us</a>
           <a href="index.html#product-categories">Products</a>
           <a href="Accessories.html">Accessories</a>
-          <a href="assets/Quick_Power_Catalogue.pdf" download="Quick_Power_Catalogue.pdf">Catalogue</a>
+          <a href="quickpowerBrochure.pdf" download="quickpowerBrochure.pdf">Catalogue</a>
           <a href="index.html#contact">Contact us</a>
         </div>
       </div>
@@ -766,6 +716,7 @@ With a strong emphasis on innovation, precision, and customer satisfaction, we s
           <a href="tel:+919384871049">+91 9384871049</a>
           <a href="tel:+919944363907">+91 9944363907</a>
           <a href="mailto:info@quickpowers.co.in">info@quickpowers.co.in</a>
+         <a href="mailto:quickpower14@gmail.com">quickpower14@gmail.com</a>
           <span>No 13 A, 21st Street, Ashtalakshmi Nagar, Alappakkam, Chennai, Tamil Nadu - 600 116</span>
         </div>
       </div>
@@ -881,7 +832,7 @@ With a strong emphasis on innovation, precision, and customer satisfaction, we s
       },
       ozone: {
         name: "Ozone Aging Test Chamber",
-        image: "assets/ozone-test-chamber-clean.png",
+        image: "assets/ozone_final.png",
         description: "QUICK POWER’s Ozone Aging Test Chamber is used to perform antioxidant tests on rubber and rubber products to meet the relevant standards.",
         introduction: "Ozone exposure testing helps assess aging effects such as cracking and loss of elasticity in rubber and rubber products.",
         applicableStandards: [
@@ -923,8 +874,8 @@ With a strong emphasis on innovation, precision, and customer satisfaction, we s
       "xenon-arc": {
         category: "Xenon Arc Testing",
         name: "Xenon Lamp Aging Tester Chamber",
-        image: "assets/quickpower-xenon-arc-test-chamber-clean.png",
-        description: "A xenon arc weathering chamber that reproduces the full spectrum of sunlight for accelerated material-aging evaluation.",
+        image: "assets/Xenon Lamp Aging Tester Chamber_final.jpeg",
+         description: "A xenon arc weathering chamber that reproduces the full spectrum of sunlight for accelerated material-aging evaluation.",
         introduction: "The Xenon Lamp Aging Tester Chamber, also known as a Xenon Test Chamber or Xenon Arc Weathering Test Chamber, uses the core principle of “Natural Aging + Accelerated Aging.” It is equipped with a xenon arc lamp that reproduces the full spectrum of sunlight. Combined with a filter system, the spectrum is over 90% similar to natural light and accurately reproduces the damaging effects of sunlight on materials.",
         features: [
           "Uses a xenon arc lamp and filter system to reproduce the full spectrum of sunlight",
@@ -1028,9 +979,8 @@ With a strong emphasis on innovation, precision, and customer satisfaction, we s
           </div>
           <p class="product-detail-specification-note">Exact operating ranges, chamber capacity and supported standards vary by model and should be confirmed from the current product datasheet.</p>
         </section>
-        <p class="product-note">Request the current model datasheet for model-specific technical specifications.</p>
         <div class="products-footer"><a class="button" href="index.html#contact">Enquire about this product <span aria-hidden="true">›</span></a></div>
-        <p class="product-visual-note">Image is for product identification; model-specific appearance may vary.</p>`;
+        <p class="product-visual-note">The image is for product identification only. The model may vary based on the specified product type and requirements.</p>`;
       document.title = `${product.name} | Quick Power`;
       document.querySelector('meta[name="description"]').content = product.description;
     }
