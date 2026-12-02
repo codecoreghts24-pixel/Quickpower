@@ -16,26 +16,61 @@
     .principle-card { padding: 21px; border-top: 3px solid var(--brand); background: var(--surface); }
     .principle-card h3 { margin-bottom: 8px; }
     .principle-card p { margin: 0; color: var(--muted); font-size: .94rem; }
-    .nozzle-overview { padding: 30px; }
+    .nozzle-overview { padding: 30px; border: 0; }
     .nozzle-overview h3 { font-size: 1.32rem; }
     .nozzle-overview p { margin-bottom: 18px; color: var(--ink); line-height: 1.65; }
     .nozzle-applications { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 28px; margin: 18px 0 0; padding: 0; list-style: none; }
     .nozzle-applications li { position: relative; padding: 6px 0 6px 24px; color: var(--ink); }
-    .nozzle-applications li::before { position: absolute; left: 0; top: 15px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); content: ""; }
-    .nozzle-applications-heading { margin: 28px 0 18px; color: #00a9b7; font-size: 1.45rem; text-align: center; }
+    .nozzle-applications li::before { position: absolute; left: 0; top: 6px; color: var(--brand); font-size: 1rem; font-weight: 700; line-height: 1.65; content: "✓"; }
+    .nozzle-applications-heading { margin: 28px 0 18px; color: var(--brand); font-size: 1.45rem; text-align: left; }
     .feature-overview { max-width: 1120px; margin-inline: auto; }
-    .feature-overview h2 { margin-bottom: 20px; color: var(--brand); font-size: clamp(1.8rem, 3vw, 2.4rem); text-align: left; }
+    .feature-overview h2, .nozzle-overview h2 { margin-bottom: 20px; color: var(--brand); font-size: clamp(1.8rem, 3vw, 2.4rem); text-align: left; }
     .feature-overview > p { margin-bottom: 22px; color: var(--ink); line-height: 1.65; }
-    .feature-list-heading { margin: 24px 0 18px; color: #00a9b7; font-size: 1.45rem; text-align: center; }
+    .feature-list-heading { margin: 24px 0 18px; color: #00a9b7; font-size: 1.45rem; text-align: left; }
     .feature-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 34px; margin: 0; padding: 0; list-style: none; }
     .feature-list li { position: relative; padding: 6px 0 6px 24px; color: var(--ink); }
-    .feature-list li::before { position: absolute; left: 0; top: 15px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); content: ""; }
+    .feature-list li::before { position: absolute; left: 0; top: 6px; color: var(--accent); font-size: 1rem; font-weight: 700; line-height: 1.65; content: "✓"; }
     .subheading--spaced { margin-top: 34px; }
     .source-note { margin: 18px 0 0; color: var(--muted); font-size: .85rem; }
     .catalogue-section { margin: 38px 0; padding: 38px 24px; }
     .availability-label { display: inline-block; margin-left: 8px; padding: 4px 8px; border: 1px solid var(--brand); color: var(--brand-dark); font-size: .68rem; font-weight: 700; line-height: 1.2; vertical-align: middle; }
+    .support-grid .support-panel { transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease; }
+    .support-grid .support-panel:hover { border-color: var(--brand); background-color: var(--brand-pale); box-shadow: 0 10px 24px rgba(0, 159, 154, .1); }
+    #contact-enquiries .support-panel { border-radius: 14px; }
+    #contact-enquiries .support-panel--contacts { display: grid; align-items: start; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .support-contact-heading { display: flex; align-items: center; gap: 10px; }
+    .support-contact-heading img { width: 21px; height: 21px; flex: 0 0 21px; object-fit: contain; }
+    .support-contact-details p { margin-bottom: 7px; }
+    .support-contact-details p:last-child { margin-bottom: 0; }
+    .support-contact-details a { overflow-wrap: anywhere; }
+    #geared-motor,
+    #applications { background-color: var(--brand); }
+    #geared-motor h2,
+    #geared-motor .feature-list-heading,
+    #geared-motor .feature-overview > p,
+    #geared-motor .feature-list li,
+    #geared-motor .feature-list li::before,
+    #applications .nozzle-overview h2,
+    #applications .nozzle-overview p,
+    #applications .nozzle-applications-heading,
+    #applications .nozzle-applications li,
+    #applications .nozzle-applications li::before { color: var(--white); }
+    #geared-motor .action-row .button,
+    #peristaltic-pumps .action-row .button,
+    #applications .action-row .button { border-color: #FFFFFF; background-color: #FFFFFF; color: var(--brand-dark); }
+    #peristaltic-pumps .action-row .button { background-color: var(--brand); color: var(--white); }
+    #geared-motor .action-row .button:hover,
+    #peristaltic-pumps .action-row .button:hover,
+    #applications .action-row .button:hover { border-color: var(--brand-pale); background-color: var(--brand-pale); color: var(--brand-dark); }
+    #applications .nozzle-overview { background-color: transparent; }
+    #contact-enquiries .section-heading > p:not(.eyebrow) { text-align: center; }
+    .geared-motor-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .geared-motor-heading h2 { margin-bottom: 0; }
+    .geared-motor-resources { display: inline-flex; align-items: center; gap: 5px; padding: 5px 9px; border: 1px solid var(--white); border-radius: 8px; background-color: transparent; color: var(--white); font-size: .82rem; font-weight: 600; line-height: 1.2; box-shadow: 0 3px 8px rgba(0, 127, 123, .14); transition: border-color .18s ease, color .18s ease, transform .18s ease, box-shadow .18s ease; }
+    .geared-motor-resources:hover { transform: translateY(-2px); border-color: var(--brand-pale); background-color: transparent; color: var(--brand-pale); box-shadow: 0 5px 12px rgba(0, 127, 123, .2); }
+    .geared-motor-resources:focus-visible { outline: 3px solid rgba(255, 255, 255, .7); outline-offset: 3px; }
     @media (max-width: 800px) { .principle-grid { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 560px) { .principle-grid { grid-template-columns: 1fr; } .nozzle-applications, .feature-list { grid-template-columns: 1fr; } }
+    @media (max-width: 560px) { .principle-grid { grid-template-columns: 1fr; } .nozzle-applications, .feature-list { grid-template-columns: 1fr; } #contact-enquiries .support-panel--contacts { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -52,15 +87,15 @@
             <a href="index.html?product=salt-spray">Salt Spray Test Chamber</a>
             <a href="index.html?product=ozone">Ozone Aging Test Chamber</a>
             <a href="index.html?product=xenon-arc">Xenon Lamp Aging Tester</a>
-            <a href="index.html?product=sand-blasting">Sand Blasting Machines</a>
+            <a href="index.html?product=sand-blasting">Sand Blasting Machine</a>
           </div>
         </details>
         <details class="nav-dropdown">
-          <summary>Accessories</summary>
+          <summary aria-current="page">Accessories</summary>
           <div class="dropdown-menu">
-            <a href="#salt-spray-nozzle-enquiries">Salt Spray Nozzle</a>
-            <a href="#peristatic-pumps">Peristaltic Pumps</a>
-            <a href="#geared-motor">Geared DC Motors</a>
+            <a href="Accessories.html#geared-motor">DC Geared Motors</a>
+            <a href="Accessories.html#peristaltic-pumps">Peristaltic Pumps</a>
+            <a href="Accessories.html#salt-spray-nozzle-enquiries">Salt Spray Nozzles</a>
             
           </div>
         </details>
@@ -85,7 +120,10 @@
     <section class="section" id="geared-motor">
       <div class="container">
         <div class="feature-overview">
-          <h2>DC Geared Motors</h2>
+          <div class="geared-motor-heading">
+            <h2>DC Geared Motors</h2>
+            <a class="geared-motor-resources" href="https://in.rsdelivers.com/product/mellor-electric/ubd1005/mellor-electric-geared-dc-geared-motor-24-w-24v-dc/2483867" target="_blank" rel="noopener noreferrer">Resources <span aria-hidden="true">↗</span></a>
+          </div>
           <p>Quick Power supplies DC Geared Motors designed for reliable speed reduction and controlled rotational movement. Featuring a compact and robust construction, these motors provide dependable mechanical operation for laboratory testing equipment and industrial applications.</p>
           <h3 class="feature-list-heading">Key Features</h3>
           <ul class="feature-list">
@@ -97,13 +135,12 @@
           </ul>
         </div>
         <div class="action-row action-row--center">
-          <a class="button" href="#contact-enquiries">Enquire about DC Geared Motors <span aria-hidden="true">›</span></a>
-          <a class="button button--outline" href="https://in.rsdelivers.com/product/mellor-electric/ubd1005/mellor-electric-geared-dc-geared-motor-24-w-24v-dc/2483867" target="_blank" rel="noopener noreferrer">View Product Reference <span aria-hidden="true">↗</span></a>
+          <a class="button" href="index.html#enquiry-form">Request a Quote <span aria-hidden="true">›</span></a>
         </div>
       </div>
     </section>
 
-    <section class="section section--soft" id="peristatic-pumps">
+    <section class="section section--soft" id="peristaltic-pumps">
       <div class="container">
         <div class="feature-overview">
           <h2>Peristaltic Pumps</h2>
@@ -118,8 +155,7 @@
           </ul>
         </div>
         <div class="action-row action-row--center">
-          <a class="button" href="index.html#contact">Enquire about Peristaltic Pumps <span aria-hidden="true">›</span></a>
-          <a class="button button--outline" href="tel:+919384871049">Call Now</a>
+          <a class="button" href="index.html#enquiry-form">Request a Quote <span aria-hidden="true">›</span></a>
         </div>
       </div>
     </section>
@@ -130,7 +166,7 @@
         </div>
         <div class="content-grid">
           <article class="info-card info-card--nozzle nozzle-overview" id="salt-spray-nozzle-enquiries">
-            <h3>Salt Spray Nozzles</h3>
+            <h2>Salt Spray Nozzles</h2>
             <p>Quick Power provides External Mix Spray Nozzles designed for controlled liquid delivery and efficient atomization. These nozzles use a pressure-based liquid supply system, where liquid and compressed air are supplied separately and combine outside the nozzle to produce a uniform spray.</p>
             <p>They are suitable for high-viscosity liquids, abrasive suspensions, and specialized industrial spraying applications.</p>
             <h4 class="nozzle-applications-heading">Applications</h4>
@@ -142,7 +178,7 @@
               <li>Uniform Spray Distribution</li>
             </ul>
             <div class="action-row action-row--center">
-              <a class="text-link" href="#contact-enquiries">Enquire about External Mix Spray Nozzles <span class="arrow" aria-hidden="true">→</span></a>
+              <a class="button" href="index.html#enquiry-form">Request a Quote <span aria-hidden="true">›</span></a>
             </div>
           </article>
         </div>
@@ -162,11 +198,21 @@
           </div>
         </div>
         <div class="support-grid">
-          <article class="support-panel">
-            <h3>Quick Power</h3>
-            <p><a class="text-link" href="tel:+919384871049">+91 9384871049</a></p>
-            <p><a class="text-link" href="tel:+919944363907">+91 9944363907</a></p>
-            <p><a class="text-link" href="mailto:info@quickpowers.co.in">info@quickpowers.co.in</a></p>
+          <article class="support-panel support-panel--contacts">
+            <div class="support-contact-column">
+              <h3 class="support-contact-heading"><img src="assets/contact-phone.png" alt="">Phone</h3>
+              <div class="support-contact-details">
+                <p><a class="text-link" href="tel:+919384871049">+91 9384871049</a></p>
+                <p><a class="text-link" href="tel:+919944363907">+91 9944363907</a></p>
+              </div>
+            </div>
+            <div class="support-contact-column">
+              <h3 class="support-contact-heading"><img src="assets/contact-email.png" alt="">Email</h3>
+              <div class="support-contact-details">
+                <p><a class="text-link" href="mailto:info@quickpowers.co.in">info@quickpowers.co.in</a></p>
+                <p><a class="text-link" href="mailto:quickpower14@gmail.com">quickpower14@gmail.com</a></p>
+              </div>
+            </div>
           </article>
           <article class="support-panel">
             <h3>Address</h3>
